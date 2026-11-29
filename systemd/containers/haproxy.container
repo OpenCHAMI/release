@@ -11,7 +11,7 @@ HostName=haproxy
 Image=cgr.dev/chainguard/haproxy
 
 # Volumes
-Volume=/etc/openchami/configs/:/usr/local/etc/haproxy/:ro,Z
+Volume=/etc/openchami/configs/:/usr/local/etc/haproxy/:ro,z
 Volume=haproxy-certs:/etc/haproxy/certs/:ro,z
 
 # Ports

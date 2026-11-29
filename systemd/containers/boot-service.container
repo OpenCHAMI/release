@@ -14,7 +14,7 @@ Image=ghcr.io/openchami/boot-service:v0.3.1
 # Environment Variables
 EnvironmentFile=/etc/openchami/configs/openchami.env
 
-Volume=/etc/openchami/configs/boot-service.yaml:/etc/boot-service/config.yaml:ro,Z
+Volume=/etc/openchami/configs/boot-service.yaml:/etc/boot-service/config.yaml:ro,z
 Volume=boot-service-data:/app/data:rw,Z
 
 # Secrets

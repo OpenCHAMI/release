@@ -15,8 +15,8 @@ AddCapability=NET_ADMIN
 AddCapability=NET_RAW
 
 # Volumes
-Volume=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem:/root_ca/root_ca.crt:ro,Z
-Volume=/etc/openchami/configs/coredhcp.yaml:/etc/coredhcp/config.yaml:ro,Z
+Volume=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem:/root_ca/root_ca.crt:ro,z
+Volume=/etc/openchami/configs/coredhcp.yaml:/etc/coredhcp/config.yaml:ro,z
 
 # Networks for the Container to use
 Network=host
