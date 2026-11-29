@@ -64,6 +64,8 @@ chmod 0700 %{buildroot}/usr/sbin/tokensmith_bootstrap_token
 
 chmod 644 %{buildroot}/etc/openchami/configs/*
 chmod 600 %{buildroot}/etc/openchami/configs/openchami.env
+chmod 755 %{buildroot}/etc/openchami/configs/haproxy.d
+chmod 644 %{buildroot}/etc/openchami/configs/haproxy.d/*
 
 %files
 %license LICENSE LICENSES/MIT.txt

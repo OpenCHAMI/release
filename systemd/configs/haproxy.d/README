@@ -1,0 +1,14 @@
+Site additions to haproxy.cfg.
+
+haproxy reads every *.cfg file in this directory, in lexical order,
+after /etc/openchami/configs/haproxy.cfg (other files, like this one,
+are ignored). A file here adds whole sections: a frontend, a backend,
+a userlist, resolvers. It cannot add lines to a section of
+haproxy.cfg, such as the openchami frontend, because haproxy ends each
+section at the end of its file.
+
+Check a change, then reload haproxy in place:
+
+  podman exec haproxy haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg \
+      -f /usr/local/etc/haproxy/haproxy.d
+  systemctl reload haproxy
