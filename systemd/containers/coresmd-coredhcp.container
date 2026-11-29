@@ -1,7 +1,7 @@
 [Unit]
 Description=The CoreSMD CoreDHCP container
-Wants=tokensmith.service smd.service
-After=tokensmith.service smd.service
+Wants=tokensmith.service smd.service openchami-cert-trust.service
+After=tokensmith.service smd.service openchami-cert-trust.service
 PartOf=openchami.target
 
 [Container]
