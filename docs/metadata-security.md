@@ -71,12 +71,14 @@ leave an existing `haproxy.cfg` active and put the new version in
 updating the package alone may not activate them. The HAProxy container mounts
 that directory at `/usr/local/etc/haproxy/`.
 
-Validate the active configuration inside the container before an operator applies
-a controlled restart:
+Site additions belong in `/etc/openchami/configs/haproxy.d/*.cfg`, which haproxy
+reads after `haproxy.cfg`; see the README there. Validate the active configuration
+inside the container, then reload haproxy in place:
 
 ```bash
-sudo podman exec haproxy haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg
-sudo systemctl restart haproxy.service
+sudo podman exec haproxy haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg \
+    -f /usr/local/etc/haproxy/haproxy.d
+sudo systemctl reload haproxy.service
 ```
 
 Keep sensitive metadata access restricted if validation fails. Re-establishing
