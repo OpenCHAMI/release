@@ -6,6 +6,8 @@ SPDX-License-Identifier: MIT
 
 # OpenCHAMI Quadlet Deployment (Release RPM)
 
+DO NOT MERGE THIS BRANCH, IT IS HERE ONLY FOR TESTING THE DEPLOYMENT TESTING MECHANISM.
+
 This repository provides an **RPM package** for deploying OpenCHAMI services as **Podman Quadlets**. It is **one of several valid deployment methods** and is the companion to the **[OpenCHAMI Tutorial](https://openchami.org/docs/tutorial/)**.
 
 **Note**: OpenCHAMI is a collection of independently released microservices. This repository packages a tested combination of those microservices into a single RPM for convenience in **quadlet-based deployments**. It is **not** the official "release" of OpenCHAMI, as no single release exists—each microservice is released independently.
