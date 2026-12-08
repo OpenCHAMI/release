@@ -9,9 +9,11 @@ PartOf=openchami.target acme-deploy.service
 ContainerName=haproxy
 HostName=haproxy
 Image=cgr.dev/chainguard/haproxy
+# haproxy.cfg, then the site's additions in haproxy.d/*.cfg
+Exec=-f /usr/local/etc/haproxy/haproxy.cfg -f /usr/local/etc/haproxy/haproxy.d
 
 # Volumes
-Volume=/etc/openchami/configs/:/usr/local/etc/haproxy/:ro,Z
+Volume=/etc/openchami/configs/:/usr/local/etc/haproxy/:ro,z
 Volume=haproxy-certs:/etc/haproxy/certs/:ro,z
 
 # Ports
@@ -29,3 +31,5 @@ PodmanArgs=--http-proxy=false
 
 [Service]
 Restart=always
+# haproxy runs master-worker (-W): SIGUSR2 re-reads the configuration in place
+ExecReload=/usr/bin/podman kill --signal USR2 haproxy

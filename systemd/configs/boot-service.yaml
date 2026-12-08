@@ -11,6 +11,9 @@ enable_legacy_api: false
 enable_auth: true
 tokensmith_url: 'http://tokensmith:8080'
 tokensmith_target_service: 'smd'
+# TokenSmith's JWKS, to check the tokens sent to boot-service itself.
+# Releases after v0.3.3 need it when enable_auth is true; v0.3.x ignores it.
+jwks_url: 'http://tokensmith:8080/.well-known/jwks.json'
 
 # URL to inventory service for syncing node/BMC data
 hsm_url: 'http://smd:27779'
