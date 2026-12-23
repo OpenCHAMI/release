@@ -88,50 +88,67 @@ chmod 644 %{buildroot}/etc/openchami/configs/haproxy.d/*
 %pre
 # Any pre-existing OpenCHAMI quadlets in /etc/containers/systemd could
 # unintentionally override the installed quadlets. Exit if any remaining are
-# found and link to migration guide.
-if [ -f /etc/containers/systemd/acme-deploy.container ] \
-     || [ -f /etc/containers/systemd/acme-register.container ] \
-     || [ -f /etc/containers/systemd/boot-service.container ] \
-     || [ -f /etc/containers/systemd/bss-init.container ] \
-     || [ -f /etc/containers/systemd/bss.container ] \
-     || [ -f /etc/containers/systemd/cloud-init-server.container ] \
-     || [ -f /etc/containers/systemd/coresmd.container ] \
-     || [ -f /etc/containers/systemd/coresmd-coredhcp.container ] \
-     || [ -f /etc/containers/systemd/coresmd-coredns.container ] \
-     || [ -f /etc/containers/systemd/haproxy.container ] \
-     || [ -f /etc/containers/systemd/metadata-service.container ] \
-     || [ -f /etc/containers/systemd/hydra-gen-jwks.container ] \
-     || [ -f /etc/containers/systemd/hydra-migrate.container ] \
-     || [ -f /etc/containers/systemd/hydra.container ] \
-     || [ -f /etc/containers/systemd/opaal-idp.container ] \
-     || [ -f /etc/containers/systemd/opaal.container ] \
-     || [ -f /etc/containers/systemd/postgres.container ] \
-     || [ -f /etc/containers/systemd/smd-init.container ] \
-     || [ -f /etc/containers/systemd/smd.container ] \
-     || [ -f /etc/containers/systemd/step-ca.container ] \
-     || [ -f /etc/containers/systemd/tokensmith.container ] \
-     || [ -f /etc/containers/systemd/openchami-cert-internal.network ] \
-     || [ -f /etc/containers/systemd/openchami-external.network ] \
-     || [ -f /etc/containers/systemd/openchami-internal.network ] \
-     || [ -f /etc/containers/systemd/openchami-jwt-internal.network ] \
-     || [ -f /etc/containers/systemd/acme-certs.volume ] \
-     || [ -f /etc/containers/systemd/boot-service-data.volume ] \
-     || [ -f /etc/containers/systemd/cloud-init-data.volume ] \
-     || [ -f /etc/containers/systemd/haproxy-certs.volume ] \
-     || [ -f /etc/containers/systemd/metadata-service-data.volume ] \
-     || [ -f /etc/containers/systemd/postgres-data.volume ] \
-     || [ -f /etc/containers/systemd/step-ca-db.volume ] \
-     || [ -f /etc/containers/systemd/step-ca-home.volume ] \
-     || [ -f /etc/containers/systemd/step-root-ca.volume ] \
-     || [ -f /etc/containers/systemd/tokensmith.volume ] \
-; then
-	echo 'ERROR: Old OpenCHAMI quadlets still exist in /etc/containers/systemd.'
-        echo '       These could unintentionally overwrite the installed quadlets.'
-	echo '       Uninstall openchami to get rid of them before upgrading.'
-        echo
-        echo '       See the following for a guide on migrating to this release:'
-        echo
-        echo '       https://openchami.org/docs/guides/fabrica-migration'
+# found, name them, and link to migration guide.
+found=''
+for unit in \
+    acme-deploy.container \
+    acme-register.container \
+    boot-service.container \
+    bss-init.container \
+    bss.container \
+    cloud-init-server.container \
+    coresmd.container \
+    coresmd-coredhcp.container \
+    coresmd-coredns.container \
+    haproxy.container \
+    metadata-service.container \
+    hydra-gen-jwks.container \
+    hydra-migrate.container \
+    hydra.container \
+    opaal-idp.container \
+    opaal.container \
+    postgres.container \
+    smd-init.container \
+    smd.container \
+    step-ca.container \
+    tokensmith.container \
+    openchami-cert-internal.network \
+    openchami-external.network \
+    openchami-internal.network \
+    openchami-jwt-internal.network \
+    acme-certs.volume \
+    boot-service-data.volume \
+    cloud-init-data.volume \
+    haproxy-certs.volume \
+    metadata-service-data.volume \
+    postgres-data.volume \
+    step-ca-db.volume \
+    step-ca-home.volume \
+    step-root-ca.volume \
+    tokensmith.volume \
+; do
+	if [ -f "/etc/containers/systemd/${unit}" ]; then
+		found="${found} ${unit}"
+	fi
+done
+if [ -n "${found}" ]; then
+	echo 'ERROR: These files in /etc/containers/systemd would override the quadlets'
+	echo '       that this package installs:'
+	echo
+	for unit in ${found}; do
+		echo "         /etc/containers/systemd/${unit}"
+	done
+	echo
+	echo '       If they are left over from an older OpenCHAMI release, see the'
+	echo '       following for a guide on migrating to this release:'
+	echo
+	echo '       https://openchami.org/docs/guides/fabrica-migration'
+	echo
+	echo '       If they are your own copies, move them out of that directory and'
+	echo '       upgrade again. To keep a local change, put only the changed'
+	echo '       settings in a drop-in, which this check ignores. For example:'
+	echo
+	echo '         /etc/containers/systemd/haproxy.container.d/50-local.conf'
 	exit 1
 fi
 
