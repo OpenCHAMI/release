@@ -1,5 +1,9 @@
 # Based on https://github.com/coredhcp/coredhcp/blob/master/cmds/coredhcp/config.yml.example
 # See there for more extensive CoreDHCP configuration documentation.
+#
+# This file is a template. As shipped, the server starts but gives out no leases,
+# because no plugin below assigns addresses. Set the values for your network and
+# uncomment at least the 'coresmd' plugin, then restart coresmd-coredhcp.
 
 server4:
   # Optionally define how CoreDHCP binds to an interface or address. If unset,
@@ -14,6 +18,11 @@ server4:
 
     # Advertise list of DNS resolvers to use for hosts on network.
     #- dns: 172.16.0.254
+
+    # Advertise DNS search domain(s), so that hosts on network can resolve short
+    # names. The 'domain' setting of coresmd below doesn't do this: it only
+    # appends the domain to the hostname that a host is given.
+    #- searchdomains: openchami.cluster
 
     # REQUIRED: Advertise address of default router on network.
     #- router: 172.16.0.254
@@ -55,7 +64,7 @@ server4:
     #     * See: https://github.com/OpenCHAMI/coresmd/blob/main/examples/coredhcp/rules.md
     #     */
     #
-    #    /* Domain to append to set hostnames (able to be overridden)
+    #    /* Domain to append to set hostnames (able to be overridden) */
     #    domain=openchami.cluster
     #
     #    /*
@@ -79,10 +88,10 @@ server4:
     # they will constantly try to get a new lease. The idea is that once they
     # are added to SMD, CoreSMD above will catch it.
     #- bootloop: |
-    #    /* Where to store leases (sqlite)
+    #    /* Where to store leases (sqlite) */
     #    lease_file=/tmp/coredhcp.db
     #
-    #    /* iPXE script to use ('default' reboots)
+    #    /* iPXE script to use ('default' reboots) */
     #    script_path=default
     #
     #    /* Duration of short-lived lease */
