@@ -33,6 +33,7 @@ mkdir -p %{buildroot}/etc/openchami/configs \
          %{buildroot}/etc/openchami/pg-init \
          %{buildroot}/usr/share/containers/systemd \
          %{buildroot}/usr/lib/systemd/system \
+         %{buildroot}/usr/lib/modules-load.d \
          %{buildroot}/usr/bin \
          %{buildroot}/usr/sbin \
          %{buildroot}/etc/profile.d \
@@ -46,6 +47,7 @@ cp -r systemd/volumes/*                     %{buildroot}/usr/share/containers/sy
 cp -r systemd/networks/*                    %{buildroot}/usr/share/containers/systemd/
 cp -r systemd/targets/*                     %{buildroot}/usr/lib/systemd/system/
 cp -r systemd/system/*                      %{buildroot}/usr/lib/systemd/system/
+cp systemd/modules-load.d/*                 %{buildroot}/usr/lib/modules-load.d/
 cp scripts/bootstrap_openchami.sh           %{buildroot}/usr/libexec/openchami/
 cp scripts/openchami-certificate-update     %{buildroot}/usr/bin/
 cp scripts/openchami_profile.sh             %{buildroot}/etc/profile.d/openchami.sh
@@ -76,6 +78,7 @@ chmod 644 %{buildroot}/etc/openchami/configs/haproxy.d/*
 /usr/lib/systemd/system/openchami-cert-renewal.service
 /usr/lib/systemd/system/openchami-cert-renewal.timer
 /usr/lib/systemd/system/openchami-cert-trust.service
+/usr/lib/modules-load.d/openchami.conf
 /usr/libexec/openchami/bootstrap_openchami.sh
 /usr/libexec/openchami/ohpc-nodes.sh
 /etc/profile.d/openchami.sh
@@ -138,6 +141,9 @@ fi
 %post
 # reload systemd so new units are seen
 systemctl daemon-reload
+# modules-load.d takes effect at the next boot, so load the module now too. This
+# fails when installing into an image, where the next boot takes care of it.
+modprobe tun || :
 # bootstrap
 systemctl stop firewalld
 /usr/libexec/openchami/bootstrap_openchami.sh
