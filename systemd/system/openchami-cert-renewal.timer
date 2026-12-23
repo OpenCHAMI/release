@@ -1,8 +1,11 @@
 [Unit]
-Description=Renew OpenCHAMI certificates daily
+Description=Renew OpenCHAMI certificates every 8 hours
 
 [Timer]
-OnUnitActiveSec=1d
+# step-ca issues 24-hour certificates. Renewing every 8 hours leaves two more
+# tries before one expires if a renewal fails.
+OnCalendar=*-*-* 00/8:00:00
+RandomizedDelaySec=15min
 Persistent=true
 
 [Install]
