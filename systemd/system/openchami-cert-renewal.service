@@ -3,6 +3,8 @@ Description=Renew OpenCHAMI certificates
 
 [Service]
 Type=oneshot
+# The restarts below would start a stopped deployment. Skip the renewal instead.
+ExecCondition=systemctl is-active --quiet openchami.target
 ExecStart=systemctl restart acme-deploy
 ExecStart=systemctl restart acme-register
 ExecStart=systemctl restart haproxy
